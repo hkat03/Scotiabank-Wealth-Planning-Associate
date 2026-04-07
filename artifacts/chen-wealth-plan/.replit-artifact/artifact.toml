@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Chen Family Wealth Plan"
+version = "1.0.0"
+id = "artifacts/chen-wealth-plan"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24643
+
+[services.development]
+run = "pnpm --filter @workspace/chen-wealth-plan run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/chen-wealth-plan", "run", "build" ]
+publicDir = "artifacts/chen-wealth-plan/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24643"
+BASE_PATH = "/"

@@ -1,0 +1,135 @@
+
+Build a clean, single-page professional website in one HTML file (all CSS and JS inline). This is a financial planning case study portfolio piece for a candidate applying to Scotiabank's Total Wealth Planning Associate role. Theme: comprehensive wealth planning for a fictional client. Clean, professional, Scotia-adjacent colors.
+
+COLORS & FONTS
+
+Primary Red: #EC111A
+Dark: #1A1A2E
+White: #FFFFFF
+Light grey background: #F7F7F7
+Muted text: #6B6B6B
+Success/positive: #27AE60
+Import Playfair Display (headings) and Lato (body) from Google Fonts
+
+
+CLIENT PROFILE — "The Chen Family" (fictional)
+Display as a hero card at the top:
+
+Names: David & Sarah Chen
+Ages: 48 and 46
+Occupation: David — Senior Engineer at a tech firm. Sarah — Dental Practice Owner.
+Combined income: $420,000/year
+Current investable assets: $1.2M
+Primary goals: Retire at 60 with $180,000/year after-tax income, fund two children's university education, minimize tax on Sarah's corporate retained earnings, and establish an estate plan.
+Risk tolerance: Moderate-Growth
+
+
+SECTION 1 — HERO (dark background #1A1A2E)
+Title: "Total Wealth Plan — The Chen Family"
+Subtitle: "A comprehensive scenario analysis across retirement, tax, education, and estate planning"
+Small red tag: "Financial Planning Case Study"
+Four white stat cards:
+
+Combined Income: $420,000/year
+Investable Assets: $1.2M
+Retirement Target: $180,000/year
+Planning Horizon: 14 years to retirement
+
+
+SECTION 2 — PLANNING OVERVIEW (white)
+Heading: "Planning Framework"
+Four pillars in a 2x2 card grid, each with a title, icon (use simple emoji), and 2-sentence description:
+Card 1 — "Retirement Planning"
+"Projecting whether the Chens' current savings rate and asset allocation can sustain $180,000/year in after-tax retirement income from age 60 to 90. Scenario modelling across conservative, base, and optimistic return assumptions."
+Card 2 — "Tax Strategy"
+"Sarah's dental corporation holds $380,000 in retained earnings. Analysis covers optimal salary vs. dividend mix, corporate investment strategy, and lifetime capital gains exemption eligibility on a future sale."
+Card 3 — "Education Planning"
+"Two children, ages 14 and 11, require university funding. RESP optimization, grant maximization, and projected shortfall analysis across different post-secondary cost scenarios."
+Card 4 — "Estate Planning"
+"Review of beneficiary designations, insurance coverage adequacy, will structure, and strategies to minimize probate and ensure tax-efficient wealth transfer to the next generation."
+
+SECTION 3 — RETIREMENT SCENARIO ANALYSIS (grey background)
+Heading: "Retirement Projections — Three Scenarios"
+Build a grouped bar chart using Chart.js (CDN: https://cdn.jsdelivr.net/npm/chart.js)
+X-axis: Age 60, 65, 70, 75, 80, 85, 90
+Three datasets — Portfolio Value ($M):
+Conservative (4% return, red #EC111A):
+[2.1, 1.85, 1.55, 1.2, 0.8, 0.3, 0.0]
+Base Case (6% return, dark blue #1A1A2E):
+[2.6, 2.45, 2.25, 1.95, 1.55, 1.0, 0.35]
+Optimistic (8% return, green #27AE60):
+[3.2, 3.15, 3.05, 2.85, 2.5, 2.0, 1.35]
+Add a dashed horizontal line at $0.5M labeled "Minimum Safety Buffer"
+Title: "Projected Portfolio Value at Retirement ($M) — $180,000/year withdrawal"
+Note below chart: "Base case assumes 6% nominal return, 2.5% inflation, CPP at 65 ($18,000/year each), and OAS at 65 ($8,500/year each)."
+
+SECTION 4 — TAX STRATEGY (white)
+Heading: "Corporate Tax Strategy — Sarah's Dental Corporation"
+Two side-by-side cards:
+Card 1 — "Current Structure"
+
+Corporate retained earnings: $380,000
+Current salary: $180,000
+Dividend paid to Sarah: $40,000
+Effective family tax rate: ~38%
+Issue: Passive investment income in corp triggering small business deduction grind
+
+Card 2 — "Recommended Structure"
+
+Optimize salary to $165,000 (maximize RRSP room)
+Introduce spousal dividend splitting to David
+Invest retained earnings in corporate-class funds to reduce passive income threshold impact
+Projected effective family tax rate: ~32%
+Annual tax saving: ~$25,200
+
+Below: one clean insight box (red left border):
+"Key Insight: Every $1 saved in annual tax, invested at 6% over 14 years until retirement, generates an additional $2.26 in retirement assets."
+
+SECTION 5 — EDUCATION PLANNING (grey background)
+Heading: "RESP & Education Funding Analysis"
+Table with columns: Child | Age | Years to University | RESP Balance Today | Annual Contribution | Projected Balance at 18 | Estimated Cost | Surplus / Shortfall
+Rows:
+
+Emma Chen | 14 | 4 years | $42,000 | $2,500/year | $54,800 | $80,000 | Shortfall: $25,200
+Liam Chen | 11 | 7 years | $28,000 | $2,500/year | $58,400 | $88,000 | Shortfall: $29,600
+
+Style: header row dark background white text. Shortfall cells in light red. Add note: "Projections assume 5% annual growth. Cost estimates based on 4-year program at a Canadian university including tuition, housing, and living expenses at 3% annual inflation."
+Recommendation box below (red left border):
+"Recommendation: Increase annual RESP contribution to $4,000/year per child to close projected shortfalls. Maximize CESG grants ($500/year per child) and consider family RESP structure for flexibility."
+
+SECTION 6 — ESTATE PLANNING (white)
+Heading: "Estate Planning Snapshot"
+Four horizontal rows, each with a status indicator (green checkmark or red warning), topic, current status, and recommendation:
+
+✅ Wills | Both wills in place, last updated 2019 | Update to reflect current asset values and appoint guardian for minor children
+⚠️ Life Insurance | David: $500,000 term. Sarah: none | Sarah requires $1.2M coverage given business ownership and income replacement needs
+⚠️ Beneficiary Designations | RRSP beneficiaries not updated since 2015 | Update to spouse as primary, children as contingent. Review TFSA designations.
+✅ Power of Attorney | In place for both | Review scope — recommend separate financial and personal care POAs
+
+
+SECTION 7 — INTEGRATED RECOMMENDATIONS (grey background)
+Heading: "Priority Action Plan"
+Numbered list of 6 cards (2-column grid), each with a priority badge (High/Medium), title, and one-line action:
+
+HIGH — Maximize RRSP Contributions | Increase David's RRSP contribution to $29,000/year to reduce taxable income immediately.
+HIGH — Corporate Tax Restructure | Implement salary/dividend split and spousal dividend strategy to save ~$25,200/year in tax.
+HIGH — Sarah's Life Insurance | Obtain $1.2M term policy for Sarah given business ownership obligations.
+MEDIUM — RESP Top-Up | Increase contributions to $4,000/year per child to close university funding shortfalls.
+MEDIUM — Update Estate Documents | Refresh wills, beneficiary designations, and POAs to reflect current family and asset situation.
+MEDIUM — Retirement Income Model | Revisit withdrawal sequencing (RRSP, TFSA, corporate) annually to optimize after-tax retirement income.
+
+HIGH badges: red background. MEDIUM badges: dark blue background. Both white text.
+
+SECTION 8 — ABOUT (dark #1A1A2E, white text)
+"Built by Haitham Katkhuda — Honours BA, Economics and Public Policy, University of Toronto (2025)"
+"Applying for Total Wealth Planning Associate — Scotiabank"
+Skill tags (red pill badges): Financial Planning · Retirement Modelling · Tax Strategy · Estate Planning · RESP Optimization · Excel · Python · Bloomberg Terminal
+
+TECHNICAL REQUIREMENTS
+
+Single HTML file, all CSS and JS inline
+Chart.js CDN: https://cdn.jsdelivr.net/npm/chart.js
+Google Fonts: Playfair Display + Lato
+Fully mobile responsive
+No placeholder or lorem ipsum anywhere
+No login, no forms, no cookies banner
