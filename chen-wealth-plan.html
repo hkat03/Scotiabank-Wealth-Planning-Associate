@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Total Wealth Plan — The Chen Family | Haitham Katkhuda</title>
+  <meta name="description" content="A comprehensive financial planning case study covering retirement, tax strategy, education, and estate planning for the Chen Family." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #EC111A;
+      --navy: #1A1A2E;
+      --white: #FFFFFF;
+      --grey-bg: #F7F7F7;
+      --muted: #6B6B6B;
+      --green: #27AE60;
+      --border: #E5E7EB;
+      --red-light: #fdecea;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--navy);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: 'Playfair Display', serif;
+      line-height: 1.2;
+    }
+
+    /* FADE IN ANIMATION */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .fade-in.delay-1 { transition-delay: 0.1s; }
+    .fade-in.delay-2 { transition-delay: 0.2s; }
+    .fade-in.delay-3 { transition-delay: 0.3s; }
+    .fade-in.delay-4 { transition-delay: 0.4s; }
+
+    /* LAYOUT */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section { width: 100%; }
+
+    /* ===================== HERO ===================== */
+    .hero {
+      background: var(--navy);
+      color: var(--white);
+      padding: 100px 24px 80px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: var(--red);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 20px;
+      max-width: 820px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: #CBD5E1;
+      font-weight: 300;
+      max-width: 680px;
+      margin-bottom: 64px;
+      line-height: 1.7;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 40px;
+    }
+
+    .stat-item {
+      border-top: 2px solid rgba(255,255,255,0.15);
+      padding-top: 16px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: #94A3B8;
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.1rem, 2vw, 1.5rem);
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    /* ===================== SECTION SHARED ===================== */
+    .section-white { background: var(--white); padding: 88px 24px; }
+    .section-grey  { background: var(--grey-bg); padding: 88px 24px; }
+    .section-dark  { background: var(--navy); color: var(--white); padding: 88px 24px; }
+
+    .section-heading {
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 48px;
+    }
+
+    .section-dark .section-heading { color: var(--white); }
+
+    /* ===================== CLIENT PROFILE ===================== */
+    .profile-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 48px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+    }
+
+    .profile-name {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 24px;
+    }
+
+    .profile-row {
+      border-bottom: 1px solid #F1F5F9;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+    }
+
+    .profile-row:last-child { border-bottom: none; margin-bottom: 0; }
+
+    .profile-key {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    .profile-val {
+      font-weight: 600;
+      color: var(--navy);
+      font-size: 0.95rem;
+    }
+
+    .goals-heading {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 18px;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .goal-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+      color: var(--navy);
+      line-height: 1.55;
+      font-size: 0.95rem;
+    }
+
+    .goal-item svg { flex-shrink: 0; margin-top: 2px; }
+
+    /* ===================== PLANNING FRAMEWORK ===================== */
+    .framework-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .framework-card {
+      background: var(--grey-bg);
+      border-radius: 14px;
+      padding: 36px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .framework-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.09);
+    }
+
+    .icon-circle {
+      width: 48px;
+      height: 48px;
+      background: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.07);
+    }
+
+    .framework-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .framework-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ===================== CHART ===================== */
+    .chart-wrap {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+
+    .chart-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .chart-subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .chart-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 20px;
+    }
+
+    canvas { display: block; width: 100% !important; }
+
+    /* ===================== TAX STRATEGY ===================== */
+    .tax-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .tax-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px;
+      background: var(--grey-bg);
+    }
+
+    .tax-card-dark {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+      box-shadow: 0 4px 16px rgba(26,26,46,0.18);
+    }
+
+    .tax-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      color: var(--navy);
+    }
+
+    .tax-card-dark h3 {
+      color: var(--white);
+      border-color: rgba(255,255,255,0.12);
+    }
+
+    .tax-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+
+    .tax-row-label { color: var(--muted); }
+    .tax-card-dark .tax-row-label { color: #94A3B8; }
+    .tax-row-val { font-weight: 600; color: var(--navy); }
+    .tax-card-dark .tax-row-val { color: var(--white); }
+
+    .tax-issue {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--red);
+    }
+
+    .tax-rec-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+
+    .tax-rec-item svg { flex-shrink: 0; margin-top: 3px; }
+    .tax-rec-text { color: #CBD5E1; }
+    .tax-rec-text strong { color: var(--white); }
+
+    .tax-result {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .tax-result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+    }
+
+    .tax-result-label { color: #94A3B8; }
+    .tax-result-val { font-weight: 600; color: var(--white); }
+    .tax-result-green { color: var(--green); font-weight: 700; font-size: 1.1rem; }
+
+    .insight-box {
+      background: var(--red-light);
+      border-left: 4px solid var(--red);
+      border-radius: 0 10px 10px 0;
+      padding: 20px 24px;
+      font-size: 0.95rem;
+      color: var(--navy);
+      line-height: 1.65;
+    }
+
+    .insight-box strong { color: var(--red); }
+
+    /* ===================== TABLE ===================== */
+    .table-wrap {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 700px;
+    }
+
+    thead tr {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    th {
+      padding: 14px 16px;
+      font-weight: 600;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.02em;
+      text-align: left;
+    }
+
+    td {
+      padding: 14px 16px;
+      color: var(--navy);
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    tbody tr:last-child td { border-bottom: none; }
+
+    .shortfall-cell {
+      background: var(--red-light);
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    .table-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    .rec-box {
+      background: var(--white);
+      border-left: 4px solid var(--red);
+      border-radius: 0 10px 10px 0;
+      padding: 20px 24px;
+      font-size: 0.95rem;
+      color: var(--navy);
+      line-height: 1.65;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+
+    .rec-box strong { color: var(--red); }
+
+    /* ===================== ESTATE PLANNING ===================== */
+    .estate-grid {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+
+    .estate-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 24px 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .estate-row:last-child { border-bottom: none; }
+    .estate-row.alt { background: var(--grey-bg); }
+    .estate-row.white { background: var(--white); }
+
+    .estate-icon { flex-shrink: 0; margin-top: 2px; }
+
+    .estate-topic {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .estate-status {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .estate-divider {
+      border-left: 1px solid var(--border);
+      padding-left: 20px;
+      margin-left: auto;
+      flex: 1;
+    }
+
+    .estate-action {
+      font-size: 0.9rem;
+      color: var(--navy);
+      font-weight: 500;
+      line-height: 1.55;
+    }
+
+    .estate-left { flex: 1; min-width: 180px; }
+
+    /* ===================== ACTION PLAN ===================== */
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .action-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+      transition: box-shadow 0.25s ease;
+    }
+
+    .action-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.09); }
+
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 100px;
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+
+    .badge-high { background: var(--red); }
+    .badge-medium { background: var(--navy); }
+
+    .action-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .action-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ===================== ABOUT ===================== */
+    .about-line {
+      width: 48px;
+      height: 3px;
+      background: var(--red);
+      margin: 0 auto 36px;
+      border-radius: 2px;
+    }
+
+    .about-name {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+
+    .about-sub {
+      font-size: 0.95rem;
+      color: #CBD5E1;
+      margin-bottom: 6px;
+    }
+
+    .about-role {
+      font-size: 0.95rem;
+      color: #94A3B8;
+      font-style: italic;
+      margin-bottom: 40px;
+    }
+
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .skill-tag {
+      background: var(--red);
+      color: var(--white);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 100px;
+    }
+
+    .about-section { text-align: center; }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 768px) {
+      .hero-stats { grid-template-columns: 1fr 1fr; }
+      .profile-grid { grid-template-columns: 1fr; gap: 32px; }
+      .framework-grid { grid-template-columns: 1fr; }
+      .tax-grid { grid-template-columns: 1fr; }
+      .action-grid { grid-template-columns: 1fr; }
+      .estate-row { flex-wrap: wrap; }
+      .estate-divider { border-left: none; border-top: 1px solid var(--border); padding-left: 0; padding-top: 12px; margin-left: 0; margin-top: 12px; width: 100%; }
+      .section-white, .section-grey, .section-dark, .hero { padding-left: 20px; padding-right: 20px; }
+      .profile-card { padding: 28px 20px; }
+      .chart-wrap { padding: 20px 12px; }
+      #retirementChart { height: 280px !important; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="container">
+      <div class="fade-in">
+        <span class="hero-tag">Financial Planning Case Study</span>
+        <h1>Total Wealth Plan — The Chen Family</h1>
+        <p class="hero-subtitle">A comprehensive scenario analysis across retirement, tax, education, and estate planning</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item fade-in delay-1">
+          <div class="stat-label">Combined Income</div>
+          <div class="stat-value">$420,000 / year</div>
+        </div>
+        <div class="stat-item fade-in delay-2">
+          <div class="stat-label">Investable Assets</div>
+          <div class="stat-value">$1.2M</div>
+        </div>
+        <div class="stat-item fade-in delay-3">
+          <div class="stat-label">Retirement Target</div>
+          <div class="stat-value">$180,000 / year</div>
+        </div>
+        <div class="stat-item fade-in delay-4">
+          <div class="stat-label">Planning Horizon</div>
+          <div class="stat-value">14 Years to Retirement</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CLIENT PROFILE ===================== -->
+  <section class="section-white">
+    <div class="container">
+      <div class="fade-in">
+        <h2 class="section-heading">Client Profile</h2>
+        <div class="profile-card">
+          <div class="profile-grid">
+            <div>
+              <div class="profile-name">David &amp; Sarah Chen</div>
+              <div class="profile-row">
+                <div class="profile-key">Ages</div>
+                <div class="profile-val">David 48, Sarah 46</div>
+              </div>
+              <div class="profile-row">
+                <div class="profile-key">Occupations</div>
+                <div class="profile-val">David — Senior Engineer at a tech firm<br>Sarah — Dental Practice Owner</div>
+              </div>
+              <div class="profile-row">
+                <div class="profile-key">Financials</div>
+                <div class="profile-val">Combined income: $420,000/year<br>Current investable assets: $1.2M</div>
+              </div>
+              <div class="profile-row">
+                <div class="profile-key">Risk Tolerance</div>
+                <div class="profile-val">Moderate-Growth</div>
+              </div>
+            </div>
+            <div>
+              <div class="goals-heading">Primary Goals</div>
+              <div class="goal-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EC111A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                Retire at 60 with $180,000/year after-tax income
+              </div>
+              <div class="goal-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EC111A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                Fund two children's university education
+              </div>
+              <div class="goal-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EC111A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                Minimize tax on Sarah's corporate retained earnings
+              </div>
+              <div class="goal-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EC111A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                Establish a comprehensive estate plan
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PLANNING FRAMEWORK ===================== -->
+  <section class="section-white" style="padding-top: 0;">
+    <div class="container">
+      <div class="fade-in">
+        <h2 class="section-heading">Planning Framework</h2>
+        <div class="framework-grid">
+          <div class="framework-card fade-in delay-1">
+            <div class="icon-circle">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EC111A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            </div>
+            <h3>Retirement Planning</h3>
+            <p>Projecting whether the Chens' current savings rate and asset allocation can sustain $180,000/year in after-tax retirement income from age 60 to 90. Scenario modelling across conservative, base, and optimistic return assumptions.</p>
+          </div>
+          <div class="framework-card fade-in delay-2">
+            <div class="icon-circle">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EC111A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 2 3 6 3 20 21 20 21 6 18 2 6 2"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="16" y1="10" x2="8" y2="10"/></svg>
+            </div>
+            <h3>Tax Strategy</h3>
+            <p>Sarah's dental corporation holds $380,000 in retained earnings. Analysis covers optimal salary vs. dividend mix, corporate investment strategy, and lifetime capital gains exemption eligibility on a future sale.</p>
+          </div>
+          <div class="framework-card fade-in delay-3">
+            <div class="icon-circle">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EC111A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </div>
+            <h3>Education Planning</h3>
+            <p>Two children, ages 14 and 11, require university funding. RESP optimization, grant maximization, and projected shortfall analysis across different post-secondary cost scenarios.</p>
+          </div>
+          <div class="framework-card fade-in delay-4">
+            <div class="icon-circle">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EC111A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Estate Planning</h3>
+            <p>Review of beneficiary designations, insurance coverage adequacy, will structure, and strategies to minimize probate and ensure tax-efficient wealth transfer to the next generation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== RETIREMENT CHART ===================== -->
+  <section class="section-grey">
+    <div class="container">
+      <div class="fade-in">
+        <h2 class="section-heading">Retirement Projections — Three Scenarios</h2>
+        <div class="chart-wrap">
+          <div class="chart-title">Projected Portfolio Value at Retirement ($M) — $180,000/year withdrawal</div>
+          <div class="chart-subtitle">Scenario comparison: Conservative vs. Base Case vs. Optimistic</div>
+          <canvas id="retirementChart" height="380"></canvas>
+        </div>
+        <p class="chart-note">Note: Base case assumes 6% nominal return, 2.5% inflation, CPP at 65 ($18,000/year each), and OAS at 65 ($8,500/year each).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== TAX STRATEGY ===================== -->
+  <section class="section-white">
+    <div class="container">
+      <div class="fade-in">
+        <h2 class="section-heading">Corporate Tax Strategy — Sarah's Dental Corporation</h2>
+        <div class="tax-grid">
+          <div class="tax-card">
+            <h3>Current Structure</h3>
+            <div class="tax-row">
+              <span class="tax-row-label">Corporate retained earnings</span>
+              <span class="tax-row-val">$380,000</span>
+            </div>
+            <div class="tax-row">
+              <span class="tax-row-label">Current salary</span>
+              <span class="tax-row-val">$180,000</span>
+            </div>
+            <div class="tax-row">
+              <span class="tax-row-label">Dividend paid to Sarah</span>
+              <span class="tax-row-val">$40,000</span>
+            </div>
+            <div class="tax-row">
+              <span class="tax-row-label">Effective family tax rate</span>
+              <span class="tax-row-val">~38%</span>
+            </div>
+            <div class="tax-issue">
+              <strong>Issue:</strong> Passive investment income in corp triggering small business deduction grind
+            </div>
+          </div>
+
+          <div class="tax-card tax-card-dark">
+            <h3>Recommended Structure</h3>
+            <div class="tax-rec-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#27AE60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span class="tax-rec-text">Optimize salary to $165,000 <strong>(maximize RRSP room)</strong></span>
+            </div>
+            <div class="tax-rec-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#27AE60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span class="tax-rec-text">Introduce spousal dividend splitting to David</span>
+            </div>
+            <div class="tax-rec-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#27AE60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span class="tax-rec-text">Invest retained earnings in corporate-class funds to reduce passive income threshold impact</span>
+            </div>
+            <div class="tax-result">
+              <div class="tax-result-row">
+                <span class="tax-result-label">Projected effective family tax rate</span>
+                <span class="tax-result-val">~32%</span>
+              </div>
+              <div class="tax-result-row">
+                <span class="tax-result-label">Annual tax saving</span>
+                <span class="tax-result-green">~$25,200</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="insight-box">
+          <strong>Key Insight:</strong> Every $1 saved in annual tax, invested at 6% over 14 years until retirement, generates an additional $2.26 in retirement assets.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EDUCATION PLANNING ===================== -->
+  <section class="section-grey">
+    <div class="container">
+      <div class="fade-in">
+        <h2 class="section-heading">RESP &amp; Education Funding Analysis</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Child</th>
+                <th>Age</th>
+                <th>Years to University</th>
+                <th>RESP Balance Today</th>
+                <th>Annual Contribution</th>
+                <th>Projected Balance at 18</th>
+                <th>Estimated Cost</th>
+                <th>Surplus / Shortfall</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight:600;">Emma Chen</td>
+                <td>14</td>
+                <td>4 years</td>
+                <td>$42,000</td>
+                <td>$2,500/year</td>
+                <td>$54,800</td>
+                <td>$80,000</td>
+                <td class="shortfall-cell">Shortfall: $25,200</td>
+              </tr>
+              <tr>
+                <td style="font-weight:600;">Liam Chen</td>
+                <td>11</td>
+                <td>7 years</td>
+                <td>$28,000</td>
+                <td>$2,500/year</td>
+                <td>$58,400</td>
+                <td>$88,000</td>
+                <td class="shortfall-cell">Shortfall: $29,600</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">Projections assume 5% annual growth. Cost estimates based on a 4-year program at a Canadian university including tuition, housing, and living expenses at 3% annual inflation.</p>
+        <div class="rec-box">
+          <strong>Recommendation:</strong> Increase annual RESP contribution to $4,000/year per child to close projected shortfalls. Maximize CESG grants ($500/year per child) and consider family RESP structure for flexibility.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ESTATE PLANNING ===================== -->
+  <section class="section-white">
+    <div class="container">
+      <div class="fade-in">
+        <h2 class="section-heading">Estate Planning Snapshot</h2>
+        <div class="estate-grid">
+
+          <div class="estate-row white">
+            <div class="estate-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#27AE60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div class="estate-left">
+              <div class="estate-topic">Wills</div>
+              <div class="estate-status">Current: Both wills in place, last updated 2019</div>
+            </div>
+            <div class="estate-divider">
+              <div class="estate-action">Update to reflect current asset values and appoint guardian for minor children</div>
+            </div>
+          </div>
+
+          <div class="estate-row alt">
+            <div class="estate-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            </div>
+            <div class="estate-left">
+              <div class="estate-topic">Life Insurance</div>
+              <div class="estate-status">Current: David: $500,000 term. Sarah: none</div>
+            </div>
+            <div class="estate-divider">
+              <div class="estate-action">Sarah requires $1.2M coverage given business ownership and income replacement needs</div>
+            </div>
+          </div>
+
+          <div class="estate-row white">
+            <div class="estate-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+            </div>
+            <div class="estate-left">
+              <div class="estate-topic">Beneficiary Designations</div>
+              <div class="estate-status">Current: RRSP beneficiaries not updated since 2015</div>
+            </div>
+            <div class="estate-divider">
+              <div class="estate-action">Update to spouse as primary, children as contingent. Review TFSA designations.</div>
+            </div>
+          </div>
+
+          <div class="estate-row alt">
+            <div class="estate-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#27AE60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <div class="estate-left">
+              <div class="estate-topic">Power of Attorney</div>
+              <div class="estate-status">Current: In place for both</div>
+            </div>
+            <div class="estate-divider">
+              <div class="estate-action">Review scope — recommend separate financial and personal care POAs</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ACTION PLAN ===================== -->
+  <section class="section-grey">
+    <div class="container">
+      <div class="fade-in">
+        <h2 class="section-heading">Priority Action Plan</h2>
+        <div class="action-grid">
+
+          <div class="action-card">
+            <span class="badge badge-high">High Priority</span>
+            <h3>Maximize RRSP Contributions</h3>
+            <p>Increase David's RRSP contribution to $29,000/year to reduce taxable income immediately.</p>
+          </div>
+
+          <div class="action-card">
+            <span class="badge badge-high">High Priority</span>
+            <h3>Corporate Tax Restructure</h3>
+            <p>Implement salary/dividend split and spousal dividend strategy to save ~$25,200/year in tax.</p>
+          </div>
+
+          <div class="action-card">
+            <span class="badge badge-high">High Priority</span>
+            <h3>Sarah's Life Insurance</h3>
+            <p>Obtain $1.2M term policy for Sarah given business ownership obligations.</p>
+          </div>
+
+          <div class="action-card">
+            <span class="badge badge-medium">Medium Priority</span>
+            <h3>RESP Top-Up</h3>
+            <p>Increase contributions to $4,000/year per child to close university funding shortfalls.</p>
+          </div>
+
+          <div class="action-card">
+            <span class="badge badge-medium">Medium Priority</span>
+            <h3>Update Estate Documents</h3>
+            <p>Refresh wills, beneficiary designations, and POAs to reflect current family and asset situation.</p>
+          </div>
+
+          <div class="action-card">
+            <span class="badge badge-medium">Medium Priority</span>
+            <h3>Retirement Income Model</h3>
+            <p>Revisit withdrawal sequencing (RRSP, TFSA, corporate) annually to optimize after-tax retirement income.</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section class="section-dark about-section">
+    <div class="container">
+      <div class="fade-in">
+        <div class="about-line"></div>
+        <div class="about-name">Built by Haitham Katkhuda</div>
+        <div class="about-sub">Honours BA, Economics and Public Policy, University of Toronto (2025)</div>
+        <div class="about-role">Applying for Total Wealth Planning Associate — Scotiabank</div>
+        <div class="skills-wrap">
+          <span class="skill-tag">Financial Modeling</span>
+          <span class="skill-tag">Financial Analysis</span>
+          <span class="skill-tag">MS Office</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">Customer Service</span>
+          <span class="skill-tag">Risk Management</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // ── SCROLL ANIMATIONS ──────────────────────────────────────────
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -60px 0px' });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Trigger hero items immediately
+    document.querySelectorAll('.hero .fade-in').forEach(el => {
+      setTimeout(() => el.classList.add('visible'), 100);
+    });
+
+    // ── CHART ─────────────────────────────────────────────────────
+    const ctx = document.getElementById('retirementChart').getContext('2d');
+
+    const labels = ['Age 60', 'Age 65', 'Age 70', 'Age 75', 'Age 80', 'Age 85', 'Age 90'];
+
+    new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: 'Conservative (4%)',
+            data: [2.1, 1.85, 1.55, 1.2, 0.8, 0.3, 0.0],
+            backgroundColor: '#EC111A',
+            borderRadius: 5,
+            borderSkipped: false,
+          },
+          {
+            label: 'Base Case (6%)',
+            data: [2.6, 2.45, 2.25, 1.95, 1.55, 1.0, 0.35],
+            backgroundColor: '#1A1A2E',
+            borderRadius: 5,
+            borderSkipped: false,
+          },
+          {
+            label: 'Optimistic (8%)',
+            data: [3.2, 3.15, 3.05, 2.85, 2.5, 2.0, 1.35],
+            backgroundColor: '#27AE60',
+            borderRadius: 5,
+            borderSkipped: false,
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {
+              padding: 20,
+              usePointStyle: true,
+              pointStyle: 'circle',
+              font: { family: "'Lato', sans-serif", size: 13 },
+              color: '#374151'
+            }
+          },
+          tooltip: {
+            backgroundColor: '#fff',
+            titleColor: '#1A1A2E',
+            bodyColor: '#6B6B6B',
+            borderColor: '#E5E7EB',
+            borderWidth: 1,
+            padding: 12,
+            cornerRadius: 8,
+            callbacks: {
+              label: ctx => ` ${ctx.dataset.label}: $${ctx.parsed.y.toFixed(2)}M`
+            }
+          },
+          annotation: {},
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            border: { display: false },
+            ticks: {
+              color: '#6B6B6B',
+              font: { family: "'Lato', sans-serif", size: 13 }
+            }
+          },
+          y: {
+            grid: { color: '#F3F4F6' },
+            border: { display: false, dash: [4, 4] },
+            ticks: {
+              color: '#6B6B6B',
+              font: { family: "'Lato', sans-serif", size: 13 },
+              callback: val => `$${val}M`
+            }
+          }
+        }
+      },
+      plugins: [{
+        id: 'safetyLine',
+        afterDraw(chart) {
+          const { ctx, chartArea: { left, right }, scales: { y } } = chart;
+          const yPos = y.getPixelForValue(0.5);
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.setLineDash([7, 5]);
+          ctx.strokeStyle = '#EC111A';
+          ctx.lineWidth = 1.5;
+          ctx.moveTo(left, yPos);
+          ctx.lineTo(right, yPos);
+          ctx.stroke();
+
+          ctx.setLineDash([]);
+          ctx.font = "600 11px 'Lato', sans-serif";
+          ctx.fillStyle = '#EC111A';
+          ctx.textAlign = 'left';
+          ctx.fillText('Minimum Safety Buffer ($0.5M)', left + 4, yPos - 6);
+          ctx.restore();
+        }
+      }]
+    });
+  </script>
+</body>
+</html>
