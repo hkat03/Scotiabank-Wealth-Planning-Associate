@@ -461,14 +461,12 @@ export default function Home() {
             
             <div className="flex flex-wrap justify-center gap-3">
               {[
-                "Financial Planning",
-                "Retirement Modelling",
-                "Tax Strategy",
-                "Estate Planning",
-                "RESP Optimization",
-                "Excel",
+                "Financial Modeling",
+                "Financial Analysis",
+                "MS Office",
                 "Python",
-                "Bloomberg Terminal"
+                "Customer Service",
+                "Risk Management"
               ].map((skill, i) => (
                 <span key={i} className="bg-[#EC111A] text-white px-4 py-1.5 rounded-full text-sm font-medium shadow-sm">
                   {skill}
